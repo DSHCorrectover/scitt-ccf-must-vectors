@@ -1,0 +1,32 @@
+{
+ "source_draft": "draft-ietf-scitt-receipts-ccf-profile-06",
+ "source_url": "https://www.ietf.org/archive/id/draft-ietf-scitt-receipts-ccf-profile-06.txt",
+ "fetched": "2026-12-15",
+ "algorithm": "Figure 7 compute_root + Section 3.2 MUST checks (verbatim)",
+ "vectors": 9,
+ "verdict_split": {
+  "raw_accept": 7,
+  "raw_crash": 1,
+  "strict_reject": 8,
+  "honest_accept_both": 1
+ },
+ "files": {
+  "verify_ccf.py": {
+   "bytes": 2302,
+   "sha256_16": "079e92ab8fc09558"
+  },
+  "build_vectors.py": {
+   "bytes": 3922,
+   "sha256_16": "464626087922517c"
+  },
+  "replay.py": {
+   "bytes": 2613,
+   "sha256_16": "48cb125f3d13aa54"
+  },
+  "vectors.json": {
+   "bytes": 3895,
+   "sha256_16": "c824e21d8e4f8068"
+  }
+ },
+ "source_draft_txt_sha256_16": "a61b704bcd39283d"
+}

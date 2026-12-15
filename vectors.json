@@ -1,0 +1,114 @@
+{
+ "meta": {
+  "source": "draft-ietf-scitt-receipts-ccf-profile-06 Section 3.2 (2026-12-15 fetch)",
+  "verifier": "verify_ccf.py strict/raw dual-mode",
+  "count": 9
+ },
+ "vectors": [
+  {
+   "name": "H1-honest-baseline",
+   "must_check": "-",
+   "note": "honest 2-leaf tree; accepted by both",
+   "raw_accepted": true,
+   "raw_root16": "c65b0b9d3dafc902",
+   "strict_rejected_by": [],
+   "root_honest16": "c65b0b9d3dafc902"
+  },
+  {
+   "name": "N1-oversized-path-hash-64B",
+   "must_check": "path element hash exactly 32B",
+   "note": "oversized element bypasses domain separation; raw verifier computes, rev06 MUST reject",
+   "proof_cbor_hex": "a201a37819696e7465726e616c2d7472616e73616374696f6e2d6861736858206f670de3369bc214258d4ddc349382bc...",
+   "proof_bytes_len": 211,
+   "raw_accepted": true,
+   "raw_root16": "f87b66a724ac0a6f",
+   "strict_rejected_by": [
+    "MUST: path[0] = [bool, exactly-32B]"
+   ]
+  },
+  {
+   "name": "N2-short-path-hash-16B",
+   "must_check": "path element hash exactly 32B",
+   "note": "truncated digest; raw accepts, MUST rejects",
+   "proof_cbor_hex": "a201a37819696e7465726e616c2d7472616e73616374696f6e2d6861736858206f670de3369bc214258d4ddc349382bc...",
+   "proof_bytes_len": 162,
+   "raw_accepted": true,
+   "raw_root16": "19ef088e31b4bb87",
+   "strict_rejected_by": [
+    "MUST: path[0] = [bool, exactly-32B]"
+   ]
+  },
+  {
+   "name": "N3-short-internal-tx-hash",
+   "must_check": "internal-transaction-hash exactly 32B",
+   "note": "leaf hash input malformed",
+   "proof_cbor_hex": "a201a37819696e7465726e616c2d7472616e73616374696f6e2d68617368506f670de3369bc214258d4ddc349382bc71...",
+   "proof_bytes_len": 162,
+   "raw_accepted": true,
+   "raw_root16": "96dd8722277f72fa",
+   "strict_rejected_by": [
+    "MUST: internal-transaction-hash exactly 32B"
+   ]
+  },
+  {
+   "name": "N4-short-data-hash",
+   "must_check": "data-hash exactly 32B",
+   "note": "statement digest malformed; also breaks data-hash==statement_digest assert",
+   "proof_cbor_hex": "a201a37819696e7465726e616c2d7472616e73616374696f6e2d6861736858206f670de3369bc214258d4ddc349382bc...",
+   "proof_bytes_len": 162,
+   "raw_accepted": true,
+   "raw_root16": "3d3f5183612a4374",
+   "strict_rejected_by": [
+    "MUST: data-hash exactly 32B"
+   ]
+  },
+  {
+   "name": "N5-empty-internal-evidence",
+   "must_check": "internal-evidence 1-1024B",
+   "note": "zero-length evidence",
+   "proof_cbor_hex": "a201a37819696e7465726e616c2d7472616e73616374696f6e2d6861736858206f670de3369bc214258d4ddc349382bc...",
+   "proof_bytes_len": 165,
+   "raw_accepted": true,
+   "raw_root16": "3889cc79e66dcaf8",
+   "strict_rejected_by": [
+    "MUST: internal-evidence 1-1024B valid UTF-8"
+   ]
+  },
+  {
+   "name": "N6-oversized-internal-evidence-1025B",
+   "must_check": "internal-evidence 1-1024B",
+   "note": "1025B evidence",
+   "proof_cbor_hex": "a201a37819696e7465726e616c2d7472616e73616374696f6e2d6861736858206f670de3369bc214258d4ddc349382bc...",
+   "proof_bytes_len": 1192,
+   "raw_accepted": true,
+   "raw_root16": "535626e7e7c7884f",
+   "strict_rejected_by": [
+    "MUST: internal-evidence 1-1024B valid UTF-8"
+   ]
+  },
+  {
+   "name": "N7-extra-leaf-key",
+   "must_check": "leaf key set per Figure 4",
+   "note": "undeclared key",
+   "proof_cbor_hex": "a201a47819696e7465726e616c2d7472616e73616374696f6e2d6861736858206f670de3369bc214258d4ddc349382bc...",
+   "proof_bytes_len": 187,
+   "raw_accepted": true,
+   "raw_root16": "c65b0b9d3dafc902",
+   "strict_rejected_by": [
+    "MUST: leaf key set"
+   ]
+  },
+  {
+   "name": "N8-path-element-3-items",
+   "must_check": "path element = [bool, 32B]",
+   "note": "arity violation",
+   "proof_cbor_hex": "a201a37819696e7465726e616c2d7472616e73616374696f6e2d6861736858206f670de3369bc214258d4ddc349382bc...",
+   "proof_bytes_len": 181,
+   "raw_accepted": false,
+   "raw_root16": null,
+   "strict_rejected_by": [
+    "MUST: path[0] = [bool, exactly-32B]"
+   ]
+  }
+ ]
+}
